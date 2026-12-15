@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3D U-Net MRI Motion Correction — Results | Yesutorwu Dzidzornu</title>
+  <meta name="description" content="A Duffy-inspired 3D U-Net evaluated on 46 held-out ABIDE I participants: 29.5–34.9% lower mean MAE under simulated motion, with inference figures and failure analysis.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="canonical" href="https://yesutorwu.github.io/mri-motion-correction.html">
+  <meta property="og:title" content="3D U-Net MRI Motion Correction — Results | Yesutorwu Dzidzornu">
+  <meta property="og:description" content="A Duffy-inspired 3D U-Net evaluated on 46 held-out ABIDE I participants: 29.5–34.9% lower mean MAE under simulated motion, with inference figures and failure analysis.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yesutorwu.github.io/mri-motion-correction.html">
+  <meta property="og:image" content="https://yesutorwu.github.io/assets/images/unet/unet-internal-test.png">
+  <script src="assets/unet-results.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html"><span class="mark">YD</span><span>Yesutorwu Dzidzornu<small>Research & Projects</small></span></a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Research & Projects</a><a href="updates.html">Updates</a><a href="about.html">About</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap page-head results-head">
+  <a class="text-link breadcrumb" href="projects.html">← Research & projects</a>
+  <p class="eyebrow">TRAINED MODEL · INTERNAL EVALUATION · DECEMBER 2026</p>
+  <h1>Learning to correct<br><em>MRI motion artifacts.</em></h1>
+  <p class="intro">A Duffy-inspired 3D U-Net for T1-weighted brain MRI. I trained the model in Python and PyTorch and evaluated both average image-quality gains and cases where correction worsened the image.</p>
+  <p class="byline">Yesutorwu Koku-Besa Dzidzornu · Research Assistant<br><a href="https://www.intellimri.org/">Intelligent MRI Lab, UMass Amherst</a> · Supervisor: Dr. Jinwei Zhang</p>
+  <div class="tags"><span>3D U-Net</span><span>PyTorch</span><span>ABIDE I</span><span>Simulated motion</span></div>
+  <nav class="section-nav" aria-label="Results page sections"><a href="#evaluation">Evaluation</a><a href="#inference">Inference images</a><a href="#failure-analysis">Failure analysis</a><a href="#next-steps">Next steps</a><a href="#sources">Sources & data</a></nav>
+</section>
+<section class="wrap metric-strip" aria-label="Experiment at a glance">
+  <div><strong>544</strong><span>training participants</span></div>
+  <div><strong>46 + 46</strong><span>validation + internal test</span></div>
+  <div><strong>80,000</strong><span>completed training updates</span></div>
+  <div><strong>29.5–34.9%</strong><span>lower mean MAE at 10–30%</span></div>
+</section>
+<section class="wrap results-section" id="evaluation">
+  <div class="section-head"><div><p class="eyebrow">01 / COMPLETED EVALUATION</p><h2>Image restoration on held-out participants.</h2></div></div>
+  <div class="reading"><p>The model was trained on 544 ABIDE I participants. A separate 46-person validation set selected the checkpoint at update 68,000 using the lowest mean brain-masked mean absolute error (MAE). The selected model was then evaluated on 46 internal test participants. These are participant-level, site-stratified splits within ABIDE I.</p><p>At the three nonzero corruption settings, the corrected images had lower average MAE and higher average structural similarity index (SSIM) and peak signal-to-noise ratio (PSNR). Individual outcomes varied, especially at the 10% setting.</p></div>
+  <div class="context-note"><strong>What the percentages mean</strong><p>10%, 20%, and 30% identify nominal fractions of Fourier readout lines selected for synthetic translation corruption. They do not measure a patient’s physical movement. Central-line protection and rounding can reduce the realized corrupted fraction. The 0% condition adds no motion.</p></div>
+  <figure class="chart-figure"><img src="assets/images/unet/unet-internal-test.svg" alt="Mean MAE before versus after correction: 18.865 to 13.304 at 10%, 29.167 to 19.623 at 20%, and 39.301 to 25.582 at 30%, across 46 internal test participants" width="2340" height="1332" loading="lazy"><figcaption>Mean brain-masked MAE on the internal test cohort. Lower values indicate closer agreement with the original reference scan. <a href="assets/images/unet/unet-internal-test.png">Open chart PNG ↗</a></figcaption></figure>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Internal test metrics, horizontally scrollable on small screens"><table class="results-table"><caption>Internal test results · 46 participants at each setting</caption><thead><tr><th scope="col">Nominal corruption</th><th scope="col">Input MAE ↓</th><th scope="col">Corrected MAE ↓</th><th scope="col">Mean MAE reduction</th><th scope="col">SSIM, input → corrected ↑</th><th scope="col">MAE worsened</th></tr></thead><tbody><tr><th scope="row">0% · no added motion</th><td>0.000</td><td>2.447</td><td>Not defined</td><td>1.0000 → 0.9984</td><td>46/46</td></tr><tr><th scope="row">10%</th><td>18.865</td><td>13.304</td><td>29.5%</td><td>0.9408 → 0.9690</td><td>8/46</td></tr><tr><th scope="row">20%</th><td>29.167</td><td>19.623</td><td>32.7%</td><td>0.8703 → 0.9351</td><td>0/46</td></tr><tr><th scope="row">30%</th><td>39.301</td><td>25.582</td><td>34.9%</td><td>0.7942 → 0.8889</td><td>0/46</td></tr></tbody></table></div>
+  <p class="fine-print">MAE is in native image intensity units, whose scale varies by acquisition. The reduction is 100 × (mean input MAE − mean corrected MAE) / mean input MAE. It is a ratio of group means. It is undefined at 0% because input MAE is zero. One participant’s SSIM worsened at 20%, despite no MAE deterioration at that setting.</p>
+  <details class="research-details"><summary>More about the model, metrics, and PSNR results</summary><div class="details-body reading"><p>The model is a PyTorch implementation of a Duffy-inspired 3D residual U-Net with 14,488,140 parameters. Training used 128 × 128 × 128 voxel patches and 80,000 optimizer updates on the Unity GPU cluster. Inference uses overlapping native-resolution patches and returns images in their native geometry.</p><p>MAE averages absolute intensity differences inside the brain mask. PSNR uses the reference’s brain-masked 1st-to-99th percentile intensity range. SSIM is averaged at brain-mask centers with complete 7 × 7 × 7 neighborhoods. The reference is the original scan before added synthetic corruption.</p><div class="table-scroll" tabindex="0" role="region" aria-label="PSNR results"><table class="results-table compact"><caption>Mean PSNR in decibels · Higher is better</caption><thead><tr><th scope="col">Nominal corruption</th><th scope="col">Input PSNR</th><th scope="col">Corrected PSNR</th></tr></thead><tbody><tr><th scope="row">0% · no added motion</th><td>∞ (exact reference)</td><td>44.366</td></tr><tr><th scope="row">10%</th><td>28.760</td><td>30.709</td></tr><tr><th scope="row">20%</th><td>23.762</td><td>26.602</td></tr><tr><th scope="row">30%</th><td>21.378</td><td>24.335</td></tr></tbody></table></div><p>Each participant was evaluated with one fixed seeded corruption realization at each setting. The simulation models translation effects on Fourier samples constructed from magnitude images. It does not fully model real acquisitions, including rotational acquisition motion, coil sensitivities, scanner phase, or spin-history effects. Image-space rotations during training are augmentation.</p><p>This implementation has its own preprocessing and training choices. Its results are an internal experiment inspired by <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8044025/">Duffy et al. (2021)</a>. External, real-motion, and clinical performance have not yet been established.</p></div></details>
+</section>
+<section class="wrap results-section" id="inference">
+  <p class="eyebrow">02 / INFERENCE IMAGES</p><h2>Explore the same case across four settings.</h2>
+  <p class="section-intro">Select a setting to view Case A. The four columns show the original <strong>reference</strong>, the synthetically <strong>corrupted input</strong>, the model’s <strong>corrected output</strong>, and the signed <strong>corrected − reference</strong> residual. Each figure contains three orthogonal native slices.</p>
+  <div class="case-tabs" role="tablist" aria-label="Case A nominal corruption setting" hidden><button type="button" id="tab-case-a-00" role="tab" aria-controls="case-a-00" aria-selected="false" tabindex="-1">0% · control</button><button type="button" id="tab-case-a-10" role="tab" aria-controls="case-a-10" aria-selected="false" tabindex="-1">10%</button><button type="button" id="tab-case-a-20" role="tab" aria-controls="case-a-20" aria-selected="false" tabindex="-1">20%</button><button type="button" id="tab-case-a-30" role="tab" aria-controls="case-a-30" aria-selected="false" tabindex="-1">30%</button></div>
+  <div class="case-viewer"><section id="case-a-00" class="case-panel" role="tabpanel" aria-labelledby="tab-case-a-00" tabindex="0">
+      <div class="figure-heading"><h3>Case A · 0% nominal corruption</h3><a class="text-link" href="assets/images/unet/case-a-00percent.png">Open full-size PNG ↗</a></div>
+      <figure><a href="assets/images/unet/case-a-00percent.png" aria-label="Open Case A at 0% in full size"><img src="assets/images/unet/case-a-00percent.png" alt="Case A at 0%: reference, corrupted input, corrected output and corrected-minus-reference residual across three orthogonal native slices" width="1170" height="910" loading="lazy"></a><figcaption>The original scan is used as both the input and reference. This control checks whether the network preserves an image when no motion has been added. The original acquisition is not assumed to be completely motion-free.</figcaption></figure>
+    </section><section id="case-a-10" class="case-panel" role="tabpanel" aria-labelledby="tab-case-a-10" tabindex="0">
+      <div class="figure-heading"><h3>Case A · 10% nominal corruption</h3><a class="text-link" href="assets/images/unet/case-a-10percent.png">Open full-size PNG ↗</a></div>
+      <figure><a href="assets/images/unet/case-a-10percent.png" aria-label="Open Case A at 10% in full size"><img src="assets/images/unet/case-a-10percent.png" alt="Case A at 10%: reference, corrupted input, corrected output and corrected-minus-reference residual across three orthogonal native slices" width="1170" height="910" loading="lazy"></a><figcaption>The lowest nonzero nominal corruption setting. This example should be interpreted alongside the eight participants whose MAE worsened at this setting.</figcaption></figure>
+    </section><section id="case-a-20" class="case-panel" role="tabpanel" aria-labelledby="tab-case-a-20" tabindex="0">
+      <div class="figure-heading"><h3>Case A · 20% nominal corruption</h3><a class="text-link" href="assets/images/unet/case-a-20percent.png">Open full-size PNG ↗</a></div>
+      <figure><a href="assets/images/unet/case-a-20percent.png" aria-label="Open Case A at 20% in full size"><img src="assets/images/unet/case-a-20percent.png" alt="Case A at 20%: reference, corrupted input, corrected output and corrected-minus-reference residual across three orthogonal native slices" width="1170" height="910" loading="lazy"></a><figcaption>The 20% example compares the same reference, synthetically corrupted input, model output, and signed residual. The full-cohort mean MAE reduction at this setting is 32.7%.</figcaption></figure>
+    </section><section id="case-a-30" class="case-panel" role="tabpanel" aria-labelledby="tab-case-a-30" tabindex="0">
+      <div class="figure-heading"><h3>Case A · 30% nominal corruption</h3><a class="text-link" href="assets/images/unet/case-a-30percent.png">Open full-size PNG ↗</a></div>
+      <figure><a href="assets/images/unet/case-a-30percent.png" aria-label="Open Case A at 30% in full size"><img src="assets/images/unet/case-a-30percent.png" alt="Case A at 30%: reference, corrupted input, corrected output and corrected-minus-reference residual across three orthogonal native slices" width="1170" height="910" loading="lazy"></a><figcaption>The highest tested nominal corruption setting. More nominally corrupted lines do not translate into a clinical motion grade. The full-cohort mean MAE reduction at this setting is 34.9%.</figcaption></figure>
+    </section></div>
+  <div class="residual-key"><span><i class="swatch positive" aria-hidden="true"></i><strong>Red</strong> · corrected intensity is higher</span><span><i class="swatch negative" aria-hidden="true"></i><strong>Blue</strong> · corrected intensity is lower</span></div>
+  <p class="fine-print">Residual maps show intensity differences from the reference. Their color limits are scaled for each figure, so color strength should not be compared quantitatively across figures. These are selected illustrative examples; the cohort table above summarizes all 46 test participants.</p>
+</section>
+<section class="wrap results-section" id="failure-analysis">
+  <p class="eyebrow">03 / FINDINGS THAT GUIDE THE NEXT EXPERIMENTS</p><h2>Where correction still needs work.</h2>
+  <div class="finding-grid">
+    <article class="finding"><span class="finding-label">LOWEST NONZERO SETTING</span><h3>8 of 46</h3><p>Participants had higher MAE after correction at 10% nominal corruption. Case B below is one example.</p></article>
+    <article class="finding"><span class="finding-label">NO-ADDED-MOTION CONTROL</span><h3>0 → 2.447</h3><p>Mean MAE increased when no synthetic motion was added. All 46 control inputs changed, highlighting the need to preserve already good images.</p></article>
+  </div>
+  <div class="figure-heading"><h3>Case B · 10% · MAE worsened</h3><a class="text-link" href="assets/images/unet/case-b-10percent.png">Open full-size PNG ↗</a></div>
+  <figure class="failure-figure"><a href="assets/images/unet/case-b-10percent.png" aria-label="Open Case B failure example in full size"><img src="assets/images/unet/case-b-10percent.png" alt="Case B at 10% nominal corruption, showing reference, corrupted input, corrected output and signed residual; the corrected image has higher MAE" width="1170" height="910" loading="lazy"></a><figcaption>Case B’s corrected image has higher error relative to its reference. The tissue contrast differs from Case A. A protocol-related domain shift is a working hypothesis that requires checking the acquisition metadata.</figcaption></figure>
+  <p class="reading">A visually different T1 contrast does not establish the sequence, use of contrast agent, or cause of the failure. The next analysis will compare sequence parameters and preprocessing before drawing that conclusion.</p>
+</section>
+<section class="note-band" id="next-steps"><div class="wrap">
+  <p class="eyebrow">04 / NEXT STEPS · PLANNED</p><h2>Testing whether image correction<br>helps the measurements we care about.</h2>
+  <div class="next-grid">
+    <article><span>01</span><h3>Check acquisition protocols</h3><p>Compare Case A and Case B sequence names, timing parameters, voxel sizes, and available contrast information. Investigate whether acquisition differences explain the change in performance.</p></article>
+    <article><span>02</span><h3>Evaluate hippocampal labels</h3><p>Run a compatible parcellation pipeline on the original, corrupted, and corrected 3D images. Compare input-versus-reference and corrected-versus-reference labels using Dice overlap.</p></article>
+    <article><span>03</span><h3>Test additional data</h3><p>Run the trained model on an additional collaborator dataset to study sensitivity to differences in brain age and acquisition. Assess available references and image quality before interpreting generalization.</p></article>
+  </div>
+  <p class="scope-note">Dice agreement with labels generated from the original scan measures segmentation consistency. Independent expert labels would be needed to assess anatomical accuracy. Downstream improvement and external generalization remain untested.</p>
+</div></section>
+<section class="wrap results-section" id="sources">
+  <p class="eyebrow">05 / SOURCES & RESEARCH RECORD</p><h2>Evidence behind this page.</h2>
+  <p class="reading">The figures and aggregate metrics come from my saved ABIDE I training and evaluation outputs. The five inference PNGs are presented unchanged. This page reports this experiment’s results, updated December 15, 2026.</p>
+  <div class="resource-links"><a class="button light" href="assets/data/unet-internal-test.csv" download>Download aggregate CSV ↓</a><a class="button light" href="assets/data/unet-results.json" download>Download results JSON ↓</a><a class="text-link" href="assets/data/README.md">Read metric and provenance notes →</a></div>
+  <ul class="source-list">
+    <li><a href="https://fcon_1000.projects.nitrc.org/indi/abide/abide_I.html">ABIDE I — dataset, contributing sites, usage terms, and funding acknowledgments</a>. The data were provided by the ABIDE I consortium and its contributing sites.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8044025/">Duffy et al. (2021), Retrospective motion artifact correction of structural MRI images using deep learning improves the quality of cortical surface reconstructions</a>. Methodological starting point for this implementation.</li>
+    <li><a href="https://github.com/bduffy0/motion-correction">Original motion-correction code from Duffy and colleagues</a>.</li>
+    <li><a href="https://yesutorwu.github.io/mri-segmentation-research/">My earlier ASHS segmentation reproducibility study</a>. Background for the planned downstream evaluation.</li>
+  </ul>
+</section>
+
+</main>
+<footer class="wrap">
+  <div><strong>Yesutorwu Koku-Besa Dzidzornu</strong><p>Research Assistant · Intelligent MRI Lab · UMass Amherst</p></div>
+  <div><a href="mailto:ydzidzornu@umass.edu">Email ↗</a><a href="https://www.linkedin.com/in/dkbyesutorwu/">LinkedIn ↗</a><a href="https://github.com/yesutorwu">GitHub ↗</a></div>
+  <small>Personal research portfolio · Updated December 15, 2026</small>
+</footer>
+</body>
+</html>

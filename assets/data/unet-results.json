@@ -1,0 +1,312 @@
+{
+  "title": "3D U-Net MRI motion correction: internal test evaluation",
+  "updated": "2026-12-15",
+  "status": "Completed training and internal evaluation on simulated motion",
+  "researcher": "Yesutorwu Koku-Besa Dzidzornu",
+  "research_group": "Intelligent MRI Lab, University of Massachusetts Amherst",
+  "supervisor": "Dr. Jinwei Zhang",
+  "model": {
+    "architecture": "Duffy-inspired 3D residual U-Net",
+    "framework": "PyTorch",
+    "task": "Correction of simulated motion artifacts in T1-weighted brain MRI"
+  },
+  "cohort": {
+    "dataset": "ABIDE I",
+    "total_participants": 636,
+    "training_participants": 544,
+    "validation_participants": 46,
+    "internal_test_participants": 46,
+    "split": "Participant-level holdouts, stratified by acquisition site within ABIDE I"
+  },
+  "training": {
+    "optimizer_updates_completed": 80000,
+    "evaluated_checkpoint_update": 68000,
+    "checkpoint_selection": "Lowest validation participant-mean brain-masked MAE at the fixed 20% nominal corruption setting"
+  },
+  "evaluation": {
+    "cohort": "internal_test",
+    "participants_per_condition": 46,
+    "nominal_corruption_fractions": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "corruption": "Synthetic translation applied to selected Fourier readout lines",
+    "central_protected_band_fraction": 0.07,
+    "realizations_per_participant_per_condition": 1,
+    "reference": "Original scan before added synthetic corruption",
+    "zero_condition": "No added motion. The original acquisition is not guaranteed to be free of natural motion.",
+    "nominal_fraction_note": "Fractions describe synthetic Fourier-line corruption. They do not measure head displacement or clinical motion severity. Protection and rounding can reduce the realized fraction."
+  },
+  "metric_definitions": {
+    "mae": "Mean absolute error within the brain mask, in native image intensity units. Lower is better.",
+    "psnr": "Peak signal-to-noise ratio in decibels, using brain-masked mean squared error and the reference brain intensity span from the 1st to the 99th percentile. Higher is better.",
+    "ssim": "Mean local structural similarity within an eroded brain mask, using complete 7-by-7-by-7 voxel neighborhoods. Higher is better.",
+    "mae_reduction": "100 * (mean input MAE - mean corrected MAE) / mean input MAE. This is a ratio of group means.",
+    "confidence_interval": "95% participant bootstrap interval for the mean paired change, from 2,000 resamples. These intervals are not confidence intervals for percentage reduction.",
+    "zero_psnr": "Input PSNR is infinite for all 46 no-added-motion cases. Its finite mean and finite paired-change fields are null, with input_perfect_psnr_count equal to 46."
+  },
+  "results": [
+    {
+      "nominal_corruption_fraction": 0.0,
+      "metric": "mae",
+      "participants": 46,
+      "input_mean_finite": 0.0,
+      "corrected_mean_finite": 2.446960856733115,
+      "mean_change_corrected_minus_input": 2.446960856733115,
+      "participant_bootstrap_95_for_paired_change": [
+        1.60949713025728,
+        3.5050742117445104
+      ],
+      "participants_worse": 46,
+      "input_perfect_psnr_count": null,
+      "corrected_perfect_psnr_count": null,
+      "mae_reduction_ratio_of_means_percent": null
+    },
+    {
+      "nominal_corruption_fraction": 0.0,
+      "metric": "psnr",
+      "participants": 46,
+      "input_mean_finite": null,
+      "corrected_mean_finite": 44.3655841527003,
+      "mean_change_corrected_minus_input": null,
+      "participant_bootstrap_95_for_paired_change": [
+        null,
+        null
+      ],
+      "participants_worse": 46,
+      "input_perfect_psnr_count": 46,
+      "corrected_perfect_psnr_count": 0
+    },
+    {
+      "nominal_corruption_fraction": 0.0,
+      "metric": "ssim",
+      "participants": 46,
+      "input_mean_finite": 1.0,
+      "corrected_mean_finite": 0.9983766428802324,
+      "mean_change_corrected_minus_input": -0.0016233571197675622,
+      "participant_bootstrap_95_for_paired_change": [
+        -0.0020295580444128617,
+        -0.0012804315465947858
+      ],
+      "participants_worse": 46,
+      "input_perfect_psnr_count": null,
+      "corrected_perfect_psnr_count": null
+    },
+    {
+      "nominal_corruption_fraction": 0.1,
+      "metric": "mae",
+      "participants": 46,
+      "input_mean_finite": 18.865150018878605,
+      "corrected_mean_finite": 13.30448250407758,
+      "mean_change_corrected_minus_input": -5.560667514801025,
+      "participant_bootstrap_95_for_paired_change": [
+        -9.332872793726299,
+        -2.728097768711009
+      ],
+      "participants_worse": 8,
+      "input_perfect_psnr_count": null,
+      "corrected_perfect_psnr_count": null,
+      "mae_reduction_ratio_of_means_percent": 29.475872225963705
+    },
+    {
+      "nominal_corruption_fraction": 0.1,
+      "metric": "psnr",
+      "participants": 46,
+      "input_mean_finite": 28.760316027155994,
+      "corrected_mean_finite": 30.709423434927327,
+      "mean_change_corrected_minus_input": 1.9491074077713253,
+      "participant_bootstrap_95_for_paired_change": [
+        1.3958743804565263,
+        2.515606042481025
+      ],
+      "participants_worse": 8,
+      "input_perfect_psnr_count": 0,
+      "corrected_perfect_psnr_count": 0
+    },
+    {
+      "nominal_corruption_fraction": 0.1,
+      "metric": "ssim",
+      "participants": 46,
+      "input_mean_finite": 0.9407533653404402,
+      "corrected_mean_finite": 0.9689783894497416,
+      "mean_change_corrected_minus_input": 0.02822502410930136,
+      "participant_bootstrap_95_for_paired_change": [
+        0.019946158612551897,
+        0.037304533791282894
+      ],
+      "participants_worse": 8,
+      "input_perfect_psnr_count": null,
+      "corrected_perfect_psnr_count": null
+    },
+    {
+      "nominal_corruption_fraction": 0.2,
+      "metric": "mae",
+      "participants": 46,
+      "input_mean_finite": 29.1668593313383,
+      "corrected_mean_finite": 19.622999844343767,
+      "mean_change_corrected_minus_input": -9.543859486994537,
+      "participant_bootstrap_95_for_paired_change": [
+        -14.054236235696337,
+        -5.954825430460598
+      ],
+      "participants_worse": 0,
+      "input_perfect_psnr_count": null,
+      "corrected_perfect_psnr_count": null,
+      "mae_reduction_ratio_of_means_percent": 32.72158780818799
+    },
+    {
+      "nominal_corruption_fraction": 0.2,
+      "metric": "psnr",
+      "participants": 46,
+      "input_mean_finite": 23.762315588650065,
+      "corrected_mean_finite": 26.601906604955794,
+      "mean_change_corrected_minus_input": 2.839591016305729,
+      "participant_bootstrap_95_for_paired_change": [
+        2.349084569285052,
+        3.332587217277464
+      ],
+      "participants_worse": 0,
+      "input_perfect_psnr_count": 0,
+      "corrected_perfect_psnr_count": 0
+    },
+    {
+      "nominal_corruption_fraction": 0.2,
+      "metric": "ssim",
+      "participants": 46,
+      "input_mean_finite": 0.8702727970869645,
+      "corrected_mean_finite": 0.9351336658000946,
+      "mean_change_corrected_minus_input": 0.06486086871313013,
+      "participant_bootstrap_95_for_paired_change": [
+        0.048756361947111464,
+        0.08129217595509862
+      ],
+      "participants_worse": 1,
+      "input_perfect_psnr_count": null,
+      "corrected_perfect_psnr_count": null
+    },
+    {
+      "nominal_corruption_fraction": 0.3,
+      "metric": "mae",
+      "participants": 46,
+      "input_mean_finite": 39.301108971886016,
+      "corrected_mean_finite": 25.58159135735553,
+      "mean_change_corrected_minus_input": -13.71951761453048,
+      "participant_bootstrap_95_for_paired_change": [
+        -20.42632383911506,
+        -8.117099229408351
+      ],
+      "participants_worse": 0,
+      "input_perfect_psnr_count": null,
+      "corrected_perfect_psnr_count": null,
+      "mae_reduction_ratio_of_means_percent": 34.90872897338525
+    },
+    {
+      "nominal_corruption_fraction": 0.3,
+      "metric": "psnr",
+      "participants": 46,
+      "input_mean_finite": 21.37810887636061,
+      "corrected_mean_finite": 24.335423679282734,
+      "mean_change_corrected_minus_input": 2.9573148029221223,
+      "participant_bootstrap_95_for_paired_change": [
+        2.5580364920490686,
+        3.3383005756136446
+      ],
+      "participants_worse": 0,
+      "input_perfect_psnr_count": 0,
+      "corrected_perfect_psnr_count": 0
+    },
+    {
+      "nominal_corruption_fraction": 0.3,
+      "metric": "ssim",
+      "participants": 46,
+      "input_mean_finite": 0.7942381157823231,
+      "corrected_mean_finite": 0.8888611430707185,
+      "mean_change_corrected_minus_input": 0.09462302728839543,
+      "participant_bootstrap_95_for_paired_change": [
+        0.07797680257455161,
+        0.11192120464275712
+      ],
+      "participants_worse": 0,
+      "input_perfect_psnr_count": null,
+      "corrected_perfect_psnr_count": null
+    }
+  ],
+  "inference_figures": [
+    {
+      "path": "assets/images/unet/case-a-00percent.png",
+      "case": "A",
+      "nominal_corruption_fraction": 0.0,
+      "width": 1170,
+      "height": 910,
+      "sha256": "eff3046481677b3723e2bbba9fac7ad53c3816b6c6babdea3bbf57bb2daf0f1e",
+      "bytes_unchanged_from_saved_inference_figure": true
+    },
+    {
+      "path": "assets/images/unet/case-a-10percent.png",
+      "case": "A",
+      "nominal_corruption_fraction": 0.1,
+      "width": 1170,
+      "height": 910,
+      "sha256": "45ddf54c8e1aca9febc75ff5aa819f6fc7ec7de3a1b1b75186ac3ff0c67a4bea",
+      "bytes_unchanged_from_saved_inference_figure": true
+    },
+    {
+      "path": "assets/images/unet/case-a-20percent.png",
+      "case": "A",
+      "nominal_corruption_fraction": 0.2,
+      "width": 1170,
+      "height": 910,
+      "sha256": "359cf9f08ead0808f6be7ef205f7cb1618b705ed272ba3d45eff72e5c69abce4",
+      "bytes_unchanged_from_saved_inference_figure": true
+    },
+    {
+      "path": "assets/images/unet/case-a-30percent.png",
+      "case": "A",
+      "nominal_corruption_fraction": 0.3,
+      "width": 1170,
+      "height": 910,
+      "sha256": "b58b23866acf298206c465715bb407f6e803537c6696a8865a7c327909d49771",
+      "bytes_unchanged_from_saved_inference_figure": true
+    },
+    {
+      "path": "assets/images/unet/case-b-10percent.png",
+      "case": "B",
+      "nominal_corruption_fraction": 0.1,
+      "width": 1170,
+      "height": 910,
+      "sha256": "aa4bae39cae21d2648b30cea233a9edeb719f30dae75d84ee4a942fea4176b77",
+      "bytes_unchanged_from_saved_inference_figure": true
+    }
+  ],
+  "figure_notes": [
+    "The five inference figures are copied byte-for-byte from the saved evaluation displays.",
+    "Columns show reference, corrupted input, corrected output, and corrected minus reference.",
+    "Red denotes positive residual intensity and blue denotes negative residual intensity.",
+    "Residual display ranges are chosen separately for each figure and are not a shared quantitative color scale.",
+    "Figures show native-array slices without asserting acquisition laterality."
+  ],
+  "limitations": [
+    "The internal test contains held-out participants within ABIDE I and is not an external cohort or a site-held-out evaluation.",
+    "The synthetic artifact model uses translations. Acquisition rotations, coil sensitivities, scanner phase, and spin-history effects are not modeled.",
+    "Eight of 46 participants had higher MAE after correction at the 10% setting.",
+    "No participant had higher MAE at 20% or 30%, but one had lower SSIM at 20%.",
+    "All 46 no-added-motion cases were changed by the network.",
+    "Hippocampal Dice improvement, anatomical accuracy, and external-dataset generalization have not yet been demonstrated."
+  ],
+  "references": [
+    {
+      "title": "ABIDE I dataset and acknowledgements",
+      "url": "https://fcon_1000.projects.nitrc.org/indi/abide/abide_I.html"
+    },
+    {
+      "title": "Duffy et al. (2021), Retrospective motion artifact correction of structural MRI images using deep learning improves the quality of cortical surface reconstructions",
+      "url": "https://doi.org/10.1016/j.neuroimage.2021.117756"
+    },
+    {
+      "title": "Original motion-correction source code",
+      "url": "https://github.com/bduffy0/motion-correction"
+    }
+  ]
+}

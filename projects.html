@@ -1,1 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research & Projects | Yesutorwu Dzidzornu</title><meta name="description" content="Research and projects by Yesutorwu Koku-Besa Dzidzornu. Exploring medical imaging, computational reproducibility, and artificial intelligence."><link rel="stylesheet" href="assets/style.css"><link rel="icon" href="assets/icon.svg"><link rel="canonical" href="https://yesutorwu.github.io/projects.html"><meta property="og:title" content="Research & Projects | Yesutorwu Dzidzornu"><meta property="og:description" content="A personal home for research, projects, and progress."><meta property="og:type" content="website"><meta property="og:url" content="https://yesutorwu.github.io/projects.html"><meta property="og:image" content="https://yesutorwu.github.io/mri-segmentation-research/assets/images/yesutorwu-portrait.png"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">YD</span><span>Yesutorwu Dzidzornu<small>Research & Projects</small></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Research & Projects</a><a href="updates.html">Updates</a><a href="about.html">About</a></nav></div></header><main id="main"><section class="wrap page-head"><p class="eyebrow">THE PROJECT DIRECTORY</p><h1>Research &<br><em>projects.</em></h1><p class="intro">A growing collection of questions, experiments, and things I build. Each project has its own space for methods, results, and progress.</p></section><section class="wrap section projects-list"><article class="project"><a class="project-image" href="https://yesutorwu.github.io/mri-segmentation-research/" aria-label="Explore the MRI segmentation research project"><img src="https://yesutorwu.github.io/mri-segmentation-research/assets/images/adult_t2_labels.png" alt="Adult MRI with colored hippocampal segmentation labels" width="750" height="460" loading="lazy"><span>01 / MEDICAL IMAGING</span></a><div class="project-copy"><div class="tags"><span>ASHS</span><span>Reproducibility</span><span>MRI</span></div><h3><a href="https://yesutorwu.github.io/mri-segmentation-research/">Reliable hippocampal<br>subfield segmentation</a></h3><p>Tracing an online–local mismatch, establishing an exact adult computational baseline, and preparing to study how image quality affects segmentation.</p><div class="result"><strong>Baseline reproduced</strong><span>One adult case · accuracy remains a separate question</span></div><a class="text-link" href="https://yesutorwu.github.io/mri-segmentation-research/">Read the research story <span>↗</span></a></div></article><div class="future"><span class="future-number">NEXT</span><div><h2>More questions to explore.</h2><p>Artificial intelligence and other research projects will be added here as the work develops. No additional project results are being claimed yet.</p></div><span class="future-arrow" aria-hidden="true">↗</span></div></section></main><footer class="wrap"><div><strong>Yesutorwu Koku-Besa Dzidzornu</strong><p>A growing record of research, ideas, and work.</p></div><div><a href="https://www.linkedin.com/in/dkbyesutorwu/">LinkedIn ↗</a><a href="https://github.com/yesutorwu">GitHub ↗</a><a href="projects.html">Explore projects →</a></div><small>Personal research portfolio · Updated November 2026</small></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Research &amp; Projects | Yesutorwu Dzidzornu</title>
+  <meta name="description" content="Completed 3D U-Net MRI motion-correction evaluation and ASHS hippocampal segmentation research by Yesutorwu Dzidzornu.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="canonical" href="https://yesutorwu.github.io/projects.html">
+  <meta property="og:title" content="Research &amp; Projects | Yesutorwu Dzidzornu">
+  <meta property="og:description" content="Completed 3D U-Net MRI motion-correction evaluation and ASHS hippocampal segmentation research by Yesutorwu Dzidzornu.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yesutorwu.github.io/projects.html">
+  <meta property="og:image" content="https://yesutorwu.github.io/mri-segmentation-research/assets/images/yesutorwu-portrait.png">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html"><span class="mark">YD</span><span>Yesutorwu Dzidzornu<small>Research & Projects</small></span></a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Research & Projects</a><a href="updates.html">Updates</a><a href="about.html">About</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap page-head"><p class="eyebrow">THE PROJECT DIRECTORY</p><h1>Research &<br><em>projects.</em></h1><p class="intro">My work connects MRI image quality, deep learning, and the reliability of quantitative brain measurements. Each project documents its methods, evidence, and next questions.</p></section>
+<section class="wrap section projects-list">
+  <div class="project-stack"><article class="project">
+  <a class="project-image inference" href="mri-motion-correction.html" aria-label="Explore the trained 3D U-Net and MRI motion-correction results">
+    <img src="assets/images/unet/case-a-20percent.png" alt="Case A at 20% nominal simulated corruption: reference, corrupted input, U-Net output, and signed residual maps in three views" width="1170" height="910" loading="lazy">
+    <span>01 / MRI MOTION CORRECTION</span>
+  </a>
+  <div class="project-copy">
+    <div class="tags"><span>3D U-Net</span><span>PyTorch</span><span>ABIDE I</span><span>Internal test complete</span></div>
+    <h3><a href="mri-motion-correction.html">Learning to correct<br>MRI motion artifacts</a></h3>
+    <p>A trained Duffy-inspired 3D U-Net for T1-weighted brain MRI, evaluated on 46 held-out participants at three simulated-motion settings and a no-added-motion control.</p>
+    <div class="result"><strong>29.5–34.9% lower mean image error</strong><span>Brain-masked MAE · 10–30% nominal synthetic corruption<br>Eight of 46 cases worsened at the 10% setting.</span></div>
+    <a class="text-link" href="mri-motion-correction.html">Explore results & inference images <span>↗</span></a>
+  </div>
+</article><article class="project">
+  <a class="project-image" href="https://yesutorwu.github.io/mri-segmentation-research/" aria-label="Explore the MRI segmentation research project">
+    <img src="https://yesutorwu.github.io/mri-segmentation-research/assets/images/adult_t2_labels.png" alt="Adult MRI with colored hippocampal segmentation labels" width="750" height="460" loading="lazy">
+    <span>02 / HIPPOCAMPAL SEGMENTATION</span>
+  </a>
+  <div class="project-copy">
+    <div class="tags"><span>ASHS</span><span>Reproducibility</span><span>Completed baseline</span></div>
+    <h3><a href="https://yesutorwu.github.io/mri-segmentation-research/">Reliable hippocampal<br>subfield segmentation</a></h3>
+    <p>Tracing an online–local mismatch and establishing an exact adult computational baseline. This earlier work informs the next step: evaluating segmentation consistency after motion correction.</p>
+    <div class="result"><strong>Baseline reproduced</strong><span>One adult case · computational agreement with the reference run</span></div>
+    <a class="text-link" href="https://yesutorwu.github.io/mri-segmentation-research/">Read the segmentation research story <span>↗</span></a>
+  </div>
+</article></div>
+  <div class="future"><span class="future-number">NEXT</span><div><h2>From restoration to downstream utility.</h2><p>The next experiments will compare hippocampal labels before and after correction, investigate acquisition-protocol differences, and test the trained model on additional data.</p><a class="text-link" href="mri-motion-correction.html#next-steps">View the research plan →</a></div><span class="future-arrow" aria-hidden="true">↗</span></div>
+</section>
+
+</main>
+<footer class="wrap">
+  <div><strong>Yesutorwu Koku-Besa Dzidzornu</strong><p>Research Assistant · Intelligent MRI Lab · UMass Amherst</p></div>
+  <div><a href="mailto:ydzidzornu@umass.edu">Email ↗</a><a href="https://www.linkedin.com/in/dkbyesutorwu/">LinkedIn ↗</a><a href="https://github.com/yesutorwu">GitHub ↗</a></div>
+  <small>Personal research portfolio · Updated December 15, 2026</small>
+</footer>
+</body>
+</html>
